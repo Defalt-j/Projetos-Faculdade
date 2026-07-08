@@ -1,0 +1,470 @@
+/* estilo.css - ChefHouse
+   Base: Bootstrap 4
+   Instruções: ajuste variáveis --primary/--accent se quiser outros tons
+*/
+
+.roboto-uniquifier {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: weight;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+:root {
+  --primary: #c62828;
+  --accent: #ffcc80;
+  --bg: #fffaf6;
+  --muted: #6b6b6b;
+  --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --max-width: 1200px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Index principal */
+/* Global */
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  margin: 0;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-family: var(--font-sans);
+  color: #c62828;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+  padding: .6rem 1rem;
+}
+
+.navbar .navbar-brand {
+  font-weight: 700;
+  color: var(--primary) !important;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.navbar .navbar-brand img {
+  border-radius: 6px;
+}
+
+.navbar .nav-link {
+  color: #333 !important;
+  margin-left: .2rem;
+  margin-right: .2rem;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Home / Carousel */
+#home {
+  margin-top: 72px;
+}
+
+/* espacio por navbar fixa */
+#carousel-pratos .carousel-item {
+  min-height: 320px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  gap: 100px
+}
+
+#carousel-pratos .carousel-item img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  filter: brightness(0.95);
+}
+
+/* legenda do carrossel */
+.carousel-caption {
+  background: rgba(255, 255, 255, 0.7);
+  color: #111;
+  padding: .2rem;
+  border-radius: 200px;
+  box-shadow: var(--card-shadow);
+}
+
+/* controles do carrossel */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 6%;
+}
+
+.carousel-control-prev i,
+.carousel-control-next i {
+  color: rgba(20, 20, 20, 0.8);
+}
+
+/* Seção Receitas (cards) */
+#receitas {
+  padding: 3rem 0;
+}
+
+#receitas h2 {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+/* garantir altura uniforme dos cards */
+.card.h-100 {
+  display: flex;
+  flex-direction: column;
+}
+
+.card .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Botões */
+.btn-danger,
+.btn-custom-danger {
+  background: var(--primary);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: .55rem .8rem;
+}
+
+.btn-danger:hover {
+  background: #a71f1f;
+  color: #fff;
+}
+
+/* Dicas de cozinha */
+#dicas {
+  padding: 2.6rem 0;
+}
+
+#dicas h2 {
+  color: var(--primary);
+}
+
+#dicas h4 {
+  color: #333;
+  margin-bottom: .4rem;
+}
+
+#dicas p {
+  color: var(--muted);
+}
+
+/* Busca */
+#busca {
+  padding: 2.6rem 0;
+}
+
+#busca .form-control {
+  border-radius: 999px;
+  padding: .8rem 1rem;
+  max-width: 640px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+#busca .btn {
+  border-radius: 999px;
+  padding: .65rem 1rem;
+}
+
+/* Footer */
+footer {
+  background: #111827;
+  color: #e6e6e6;
+  padding: 2.2rem 0;
+  flex-shrink: 0;
+}
+
+footer p {
+  margin: 0;
+  color: #d1d5db;
+}
+
+footer a {
+  color: #e6e6e6;
+  opacity: .9;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+/* Responsividade e pequenos ajustes */
+@media (max-width: 991px) {
+  .navbar .nav-item {
+    margin-top: .3rem;
+  }
+
+  #carousel-pratos .carousel-item img {
+    height: 260px;
+  }
+
+  .card-img-top {
+    height: 150px;
+  }
+
+  #busca .form-control {
+    width: 70%;
+  }
+}
+
+@media (max-width: 576px) {
+  #carousel-pratos .carousel-item img {
+    height: 200px;
+  }
+
+  .carousel-caption {
+    font-size: .95rem;
+    padding: .6rem .8rem;
+  }
+
+  #busca .form-control {
+    width: 100%;
+    margin-bottom: .6rem;
+  }
+
+  #busca .form-inline {
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .navbar {
+    padding: .45rem 0.6rem;
+  }
+}
+
+/* Pequenas utilidades */
+.text-danger-strong {
+  color: var(--primary) !important;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Ajustes para imagem do logo/icone chef (quando usar PNG com transparência) */
+.logo-chef {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin-right: .45rem;
+}
+
+/* Se quiser borda arredondada mais suave no container principal */
+.container {
+  max-width: var(--max-width);
+}
+
+/* Caso queira usar ícones grandes nos cards (opcional) */
+.card .icon-big {
+  font-size: 2.2rem;
+  color: var(--primary);
+}
+
+/* For accessibility: foco visível em botões/links */
+a:focus,
+button:focus,
+.btn:focus {
+  outline: 3px solid rgba(198, 40, 40, 0.18);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+
+
+/* outros index´s */
+/* Páginas receitas */
+/* Página de Receita Detalhada */
+.receita-detalhe {
+  margin-top: 72px; /* espaço por causa da navbar fixa */
+  background: var(--bg);
+}
+
+.imagem-receita img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  filter: brightness(0.97);
+  border-bottom: 4px solid var(--primary);
+}
+
+.conteudo-receita {
+  background: #fff;
+  margin-top: -50px;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 3rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.conteudo-receita h2 {
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.conteudo-receita .descricao {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+   text-align: left;
+}
+
+.conteudo-receita h3 {
+  color: #222;
+  margin-top: 1.8rem;
+  font-weight: 600;
+}
+
+.conteudo-receita ul,
+.conteudo-receita ol {
+  margin-left: 1.2rem;
+  line-height: 1.7;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .imagem-receita img {
+    height: 260px;
+  }
+  
+  .conteudo-receita {
+    margin-top: 0;
+    border-radius: 0;
+    padding: 2rem 1rem;
+  }
+}
+
+/* Formulários Login e Cadastro */
+body {
+    background: var(--bg);
+    font-family: var(--font-sans);
+}
+
+main, .content-wrapper {
+    max-width: 420px;
+    margin: 120px auto 40px auto; /* centralizado e com espaço da navbar */
+    padding: 2rem;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+     flex: 1 0 auto;
+}
+
+main h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+form label {
+    font-weight: 500;
+    color: #333;
+}
+
+form input {
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+form input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 6px rgba(198, 40, 40, 0.2);
+}
+
+form button {
+    padding: 0.7rem;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+form button:hover {
+    background: #a71f1f;
+}
+
+p {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+p a {
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* Responsividade */
+@media (max-width: 576px) {
+    main {
+        margin: 80px 1rem 20px 1rem;
+        padding: 1.5rem;
+    }
+
+    form input, form button {
+        font-size: 0.95rem;
+    }
+}
